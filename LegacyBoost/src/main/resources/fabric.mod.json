@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "legacyboost",
+  "version": "${version}",
+  "name": "LegacyBoost",
+  "description": "A conservative OpenGL 2.1-friendly performance foundation for Minecraft 1.16.5.",
+  "authors": ["FYreDeft"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["net.fyredeft.legacyboost.LegacyBoostClient"] },
+  "mixins": ["legacyboost.mixins.json"],
+  "depends": { "fabricloader": ">=0.14.21", "minecraft": "1.16.5", "java": ">=8" }
+}
