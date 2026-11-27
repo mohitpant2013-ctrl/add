@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.fyredeft.legacyboost.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "lod.EntityLodReplacementMixin",
+    "math.FastMathAndMemoryMixin",
+    "tick.TerrainLodMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
