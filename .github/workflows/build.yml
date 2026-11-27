@@ -26,7 +26,7 @@ jobs:
         with:
           gradle-version: '7.3.3'
       - name: Extract source archive
-        run: unzip -q DEFTKEYS-source.zip -d .
+        run: tar -xzf DEFTKEYS-source.tar.gz
       - name: Build Forge mod
         run: gradle -p DEFTKEYS --no-daemon clean build
       - name: Upload mod JAR
