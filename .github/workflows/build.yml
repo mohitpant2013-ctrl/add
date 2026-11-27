@@ -27,6 +27,8 @@ jobs:
           gradle-version: '7.3.3'
       - name: Extract source archive
         run: tar -xzf DEFTKEYS-source.tar.gz
+      - name: Patch Forge 1.16.5 compile errors
+        run: python3 .github/scripts/patch_source.py DEFTKEYS
       - name: Build Forge mod
         run: gradle -p DEFTKEYS --no-daemon clean build
       - name: Upload mod JAR
