@@ -10,6 +10,7 @@ import net.minecraft.entity.ExperienceOrbEntity;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.fyredeft.legacyboost.config.LegacyBoostConfig;
+import net.fyredeft.legacyboost.optimization.LegacyBoostOptimizationRuntime;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,16 +25,19 @@ public abstract class EntityLodReplacementMixin {
                                                 CallbackInfoReturnable<Boolean> cir) {
         LegacyBoostConfig config = LegacyBoostConfig.get();
         if (!config.lod.enableEntityDistanceCaps || entity == null) return;
-        double dx = entity.getX() - cameraX;
-        double dy = entity.getY() - cameraY;
-        double dz = entity.getZ() - cameraZ;
-        double distanceSquared = dx * dx + dy * dy + dz * dz;
+
+        double distanceSquared = LegacyBoostOptimizationRuntime.distanceSquared(
+                entity.getX(), entity.getY(), entity.getZ(), cameraX, cameraY, cameraZ);
         double maxDistance = config.lod.tier2Max;
+
         if (entity instanceof ExperienceOrbEntity) maxDistance = config.lod.xpOrbMax;
         else if (entity instanceof ItemEntity) maxDistance = config.lod.droppedItemMax;
         else if (entity instanceof HostileEntity) maxDistance = config.lod.hostileMax;
         else if (entity instanceof PassiveEntity) maxDistance = config.lod.passiveMax;
-        if (config.lod.enableHardDistanceCull && distanceSquared > maxDistance * maxDistance) {
+
+        if (LegacyBoostOptimizationRuntime.enabled("entity_type_caps")
+                && config.lod.enableHardDistanceCull
+                && !LegacyBoostOptimizationRuntime.allowEntityDistance(distanceSquared, maxDistance)) {
             cir.setReturnValue(Boolean.FALSE);
         }
     }
