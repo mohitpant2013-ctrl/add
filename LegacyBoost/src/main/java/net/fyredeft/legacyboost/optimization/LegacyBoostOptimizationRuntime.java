@@ -1,5 +1,6 @@
 package net.fyredeft.legacyboost.optimization;
 
+import net.fyredeft.legacyboost.config.LegacyBoostConfig;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -39,6 +40,8 @@ public final class LegacyBoostOptimizationRuntime {
     }
 
     private LegacyBoostOptimizationRuntime() {}
+
+    public static boolean enabled(String key) { return LegacyBoostConfig.enabled(key); }
 
     public static void beginFrame() { frame++; }
     public static int frame() { return frame; }
